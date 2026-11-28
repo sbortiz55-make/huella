@@ -186,7 +186,3 @@ Pedimos **USD 15.000**: puesta en marcha 2.500, operación hasta el equilibrio 8
 | 24 | 88 | 12.538 | +7.424 (59 % de margen) |
 
 Supuestos: meses 1 a 3, piloto gratis con 5 galerías y USD 900 de costos por mes; desde el mes 4, dos sueldos de USD 1.000 a medio tiempo más USD 900 de operación; 6 obras certificadas por galería por mes; los artistas independientes suman 10 obras más cada mes; USD 3 de costo por certificado. En el mes 6 se pasa a Mainnet con una colección por artista y cada galería empieza a firmar con su billetera (WalletConnect).
-
-## Licencia
-
-MIT
