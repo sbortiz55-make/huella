@@ -9,15 +9,31 @@ Cada obra recibe un NFT único con la huella digital (SHA-256) de su imagen y la
 - **Contrato Registro de Huellas en HashScan:** https://hashscan.io/testnet/contract/0.0.11652149
 - **Validación del problema:** [docs/VALIDACION.md](docs/VALIDACION.md)
 
-> Las obras y los artistas de la demo son ficticios: los creamos para mostrar el flujo completo en Testnet. La primera visita puede tardar unos 50 segundos (el plan gratuito de Render se duerme sin visitas).
+> Las obras y los artistas de la demo son ficticios: los creamos para mostrar el flujo completo en Testnet. Las ventas van a una cuenta de coleccionista de demostración (`0.0.11652569`) y las regalías a una cuenta de artista de demostración (`0.0.11652570`), las dos del equipo. La primera visita puede tardar unos 50 segundos (el plan gratuito de Render se duerme sin visitas).
 
-Proyecto para el **VÉRTICE Hackathon, Track Hedera** (Mendoza, 2026). Equipo: **Sofia Ortiz** y **Augusto Gomez Nannei**.
+Proyecto para el **VÉRTICE Hackathon, Track Hedera** (Mendoza, 2026).
+
+| Integrante | Rol |
+| --- | --- |
+| **Sofia Ortiz** | Artista y producto: cómo se certifica una obra y cómo la verifica quien la compra. |
+| **Augusto Gomez Nannei** | Negocio y ventas: precios, modelo y la venta a galerías. |
 
 ## El problema
 
 1. **La procedencia es un papel.** Los certificados se pierden, se falsifican o dependen de la palabra de un intermediario.
-2. **La reventa no le paga al artista.** En Argentina no hay ley de derecho de participación: los proyectos de 2013, 2015 y 2019 no se aprobaron ([Instituto Autor, 2019](https://institutoautor.org/argentina-se-tramita-en-el-senado-el-proyecto-de-ley-s-2974-19-que-incorpora-el-derecho-de-participacion-del-autor-de-obras-originales-respecto-a-las-reventas-posteriores/); [Diario Judicial, 2015](https://www.diariojudicial.com/news-72477-que-se-vengan-proyectos-de-todas-partes)).
+2. **La reventa no le paga al artista.** Argentina no reconoce el derecho de participación: el proyecto de 2015 tuvo media sanción y perdió estado parlamentario en 2018, y el de 2019 tampoco se aprobó ([tesis de la Universidad de San Andrés, 2020](https://repositorio.udesa.edu.ar/jspui/bitstream/10908/18351/1/%5bP%5d%5bW%5d%20M.%20Der.%20Rodriguez%20Fudickar%2c%20Alejandro.pdf); [La Nación, 2019](https://www.lanacion.com.ar/cultura/subastas-ojo-tormenta-proyecto-pide-artista-cobre-nid2306328)). Más de 100 países sí lo reconocen ([CISAC, 2026](https://www.cisac.org/sites/main/files/files/2026-03/ES%20Artist%27s%20Resale%20Right%20%28ARR%29-%20%20Web%20-%20%20High%20Res.pdf)).
 3. **Lo que existe es caro y ajeno.** Verisart y Artory apuntan al mercado de alto valor de EE.UU. y Europa, en inglés.
+
+## Validación del problema
+
+Todavía no hicimos entrevistas: validamos el problema con fuentes públicas verificables. Detalle y enlaces en [docs/VALIDACION.md](docs/VALIDACION.md).
+
+| Hallazgo | Fuente |
+| --- | --- |
+| Interpol incautó 240 obras falsas en Argentina, entre ellas un falso Antonio Berni. | [ArtDaily / AFP, 2016](https://artdaily.com/news/86854/Gallery-of-fake-paintings-seized-in-a-raid-organized-by-Interpol-opens-in-Argentina) |
+| Un certificado de un tercero, sin peritaje, "sólo tiene el valor legal de una opinión". | [Ámbito, 2016](https://www.ambito.com/como-evitar-la-compra-arte-falso-n3954170) |
+| El 62 % de quienes compran arte online teme comprar una falsificación. | [Hiscox Online Art Trade Report 2019](https://www.hiscox.co.uk/sites/uk/files/documents/2019-04/hiscox-online-art-trade-report--2019.pdf) |
+| Más de 100 países pagan al artista una regalía en la reventa; Argentina no. | [CISAC, 2026](https://www.cisac.org/sites/main/files/files/2026-03/ES%20Artist%27s%20Resale%20Right%20%28ARR%29-%20%20Web%20-%20%20High%20Res.pdf) |
 
 ## Evidencia de mercado
 
@@ -46,7 +62,7 @@ Próximo paso: validar el precio de USD 12 por obra con galerías de Mendoza dur
 - **Nadie puede reescribir la historia de una obra, ni siquiera nosotros.** Las reglas están en el contrato: solo galerías habilitadas escriben, una obra se registra una vez, la historia no se edita ni se borra y la venta primaria se asienta una sola vez.
 - **El certificado sobrevive a la empresa.** El NFT está en la billetera del coleccionista y la historia en un contrato público. Si Huella cerrara, todo sigue verificable en HashScan.
 - **La regalía está dentro del token.** Cuando una reventa se paga en Hedera en la misma transacción que el NFT, la red le transfiere al artista su porcentaje. La venta primaria desde la tesorería no paga regalía; las reventas sí.
-- **Costos fijos y bajos.** Crear el certificado cuesta unos USD 2 (medido en Testnet), lo que lo hace viable para obras de USD 500 y no solo para obras millonarias.
+- **Costos fijos y bajos.** Crear el certificado cuesta unos USD 2 y sumar un evento a la historia, entre 1 y 4 centavos (medido en Testnet). Eso lo hace viable para obras de USD 500 y no solo para obras millonarias.
 
 ## Uso de Hedera
 
@@ -60,6 +76,17 @@ Próximo paso: validar el precio de USD 12 por obra con galerías de Mendoza dur
 | **JSON-RPC de Hedera** | La ficha pública lee la historia directo del contrato (`eth_call`) | `src/red/red-hedera.js` |
 
 Si el índice local se pierde (por ejemplo, en un reinicio del servidor), Huella reconstruye el catálogo completo leyendo el contrato al arrancar.
+
+## Stack tecnológico
+
+| Capa | Tecnología |
+| --- | --- |
+| Red | Hedera Testnet, con el SDK oficial (`@hiero-ledger/sdk`) |
+| Certificado | Token Service: NFT único por obra, regalía nativa y entrega por airdrop |
+| Procedencia | Smart contract en Solidity, leído por JSON-RPC con `ethers` |
+| Backend | Node.js 20 y Express |
+| Frontend | HTML, CSS y JavaScript; recorrido 3D del producto con three.js |
+| Despliegue y calidad | Render y GitHub; 55 pruebas automáticas con `node:test`, incluida una EVM local |
 
 ## Arquitectura
 
@@ -97,10 +124,17 @@ Requisitos: Node 20 o superior.
 ```bash
 npm install
 npm start        # http://localhost:3000, en modo simulado
-npm test         # pruebas automáticas, sin red
+npm test         # 55 pruebas automáticas, sin red (incluye el contrato en una EVM local)
 ```
 
 Sin credenciales, la app arranca en **modo simulado**: imita el token y las reglas del contrato y nada sale a la red. La barra superior muestra en qué red está.
+
+### Probar la demo publicada
+
+1. Abrí https://huella-qjyi.onrender.com: la sala muestra las 5 obras certificadas.
+2. Entrá a una obra, por ejemplo [Cordillera, último sol](https://huella-qjyi.onrender.com/obra?id=0.0.11652605): dice **"Verificado en Hedera"** y muestra el dueño, la regalía y la historia, leídos en ese momento del token y del contrato.
+3. Seguí los enlaces del token y del contrato para verlos en HashScan, o escaneá el QR de la ficha con el celular.
+4. Certificar obras y sumar eventos queda reservado a la galería (pide la clave de `ADMIN_PASSWORD`); para probarlo sin clave, corré Huella en tu compu en modo simulado.
 
 ### En Hedera Testnet
 
@@ -131,6 +165,13 @@ Para cambiar el contrato: editá `contratos/RegistroDeHuellas.sol` y corré `npm
 Costo por certificado: unos USD 3 (USD 2 de red medidos en Testnet, que bajan a centavos en Mainnet con una colección por artista, más USD 1 de etiqueta). Margen por certificado: 75 %. A futuro, fuera de estos números: comisión en reventas y API para aseguradoras y casas de subastas. Precios propuestos, a validar en el piloto.
 
 **Cómo lo vendemos:** puerta a puerta con galerías de Mendoza y un piloto gratis de 3 meses; la galería trae a sus artistas; ferias y muestras con QR que el público escanea; después Córdoba, Buenos Aires y la API.
+
+## Roadmap
+
+1. **Galerías piloto:** 5 galerías de Mendoza que certifiquen su inventario durante 3 meses, para validar el precio.
+2. **Mainnet más barata:** una colección por artista, que baja el costo por obra de USD 2 a unos centavos.
+3. **Firma institucional:** cada galería firma sus eventos con su propia billetera, vía WalletConnect.
+4. **Equipo y capital:** dos personas a medio tiempo y USD 15.000 hasta ser rentables.
 
 ## Inversión e hitos
 
