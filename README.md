@@ -112,27 +112,27 @@ Para cambiar el contrato: editá `contratos/RegistroDeHuellas.sol` y corré `npm
 
 | Quién paga | Precio | Detalle |
 | --- | --- | --- |
-| Galerías | USD 49 por mes | 10 certificados incluidos; eventos y ventas sin límite |
-| Artistas independientes | USD 5 por obra | Después de 3 certificados gratis |
-| Reventas | 1–2 % | Comisión opcional en ventas registradas por la plataforma |
-| Aseguradoras y casas de subastas | API | Consulta de procedencia |
+| Galerías | USD 49 por mes | Plataforma, inventario, eventos y ventas sin límite |
+| Cada certificado de galería | USD 12 por obra | Incluye etiqueta física con QR y chip NFC para el dorso |
+| Artistas independientes | USD 9 por obra | Sin suscripción |
 
-Costo en Hedera medido en Testnet: unos USD 2 por certificado (casi todo es la creación del token). Precios propuestos, a validar en el piloto.
+Costo por certificado: unos USD 3 (USD 2 de red medidos en Testnet, que bajan a centavos en Mainnet con una colección por artista, más USD 1 de etiqueta). Margen por certificado: 75 %. A futuro, fuera de estos números: comisión en reventas y API para aseguradoras y casas de subastas. Precios propuestos, a validar en el piloto.
 
 **Cómo lo vendemos:** puerta a puerta con galerías de Mendoza y un piloto gratis de 3 meses; la galería trae a sus artistas; ferias y muestras con QR que el público escanea; después Córdoba, Buenos Aires y la API.
 
 ## Inversión e hitos
 
-USD 30.000 para el primer año: desarrollo 18.000, ventas y pilotos 6.000, legal y contable 2.500, red Hedera y servidores 2.000, reserva 1.500.
+Pedimos **USD 15.000**: puesta en marcha 2.500, operación hasta el equilibrio 8.700 y reserva 3.800.
 
-| Plazo | Hito |
-| --- | --- |
-| Mes 3 | 5 galerías piloto en Mendoza, 100 obras certificadas |
-| Mes 6 | Mainnet con una colección por artista (el costo por obra baja de USD 2 a centavos); firma de eventos con la billetera de cada galería (WalletConnect); 15 galerías pagando |
-| Mes 12 | 40 galerías y 300 artistas; Córdoba y Buenos Aires |
-| Mes 24 | 100 galerías: unos USD 5.900 por mes; la inversión se recupera en el segundo año |
+| Mes | Galerías pagando | Ingresos por mes (USD) | Resultado del mes (USD) |
+| --- | --- | --- | --- |
+| 6 | 15 | 2.085 | −1.175 |
+| 9 | 28 | 3.928 | +344 (equilibrio) |
+| 12 | 40 | 5.650 | +1.760 |
+| 15 | 52 | 7.372 | +3.176 (inversión recuperada) |
+| 24 | 88 | 12.538 | +7.424 (59 % de margen) |
 
-Estimaciones propias, a validar en el piloto.
+Supuestos: meses 1 a 3, piloto gratis con 5 galerías y USD 900 de costos por mes; desde el mes 4, dos sueldos de USD 1.000 a medio tiempo más USD 900 de operación; 6 obras certificadas por galería por mes; los artistas independientes suman 10 obras más cada mes; USD 3 de costo por certificado. En el mes 6 se pasa a Mainnet con una colección por artista y cada galería empieza a firmar con su billetera (WalletConnect).
 
 ## Licencia
 
