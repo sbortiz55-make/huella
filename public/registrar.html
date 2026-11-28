@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificar una obra · Huella</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231f2bd6%27/%3E%3Cg fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M9 22c0-7 3-12 7-12s7 5 7 12%27/%3E%3Cpath d=%27M12.5 23c0-5 1.6-8.5 3.5-8.5s3.5 3.5 3.5 8.5%27/%3E%3Cpath d=%27M16 18.5v5%27/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="grid page-title">
+      <p class="eyebrow">Ficha de ingreso · Nueva obra</p>
+      <h1>Certificar una obra</h1>
+      <p class="intro">Completá la ficha como la escribirías en la cartela de una exposición. La huella de la obra se calcula en tu navegador apenas elegís la foto.</p>
+    </div>
+
+    <div class="grid intake">
+      <aside class="specimen" aria-label="Vista previa del certificado">
+        <div class="plate">
+          <span class="ph" id="preview-ph">Sin imagen<br>La foto aparece acá</span>
+          <img id="preview" alt="Vista previa de la obra" hidden>
+        </div>
+        <div class="readout">
+          <div class="fp-slot" id="fp-slot"></div>
+          <div class="hashline">
+            <span class="field-label">SHA-256 de la imagen</span>
+            <div class="hash pending" id="hash" aria-live="polite"></div>
+            <p id="hash-note">Esta cadena identifica la foto byte por byte. De ella sale la huella que va a llevar el certificado.</p>
+          </div>
+        </div>
+        <ul class="what" aria-label="Qué se crea en Hedera">
+          <li><b>HTS</b><span>Un NFT único que representa la obra, con la regalía del artista grabada en el token.</span></li>
+          <li><b>SC</b><span>El smart contract Registro de Huellas guarda la huella de la foto y la historia de la obra, con reglas que nadie puede saltear.</span></li>
+          <li><b>SHA</b><span>La huella de la foto, para comprobar que la imagen no fue alterada.</span></li>
+        </ul>
+        <p class="notice" id="mode-note" hidden></p>
+      </aside>
+
+      <form class="sheet" id="form" novalidate>
+        <ol>
+          <li>
+            <div class="field">
+              <span class="field-label" id="image-label">Foto de la obra</span>
+              <label class="file-pick" for="image">
+                <span class="fake" id="pick-text">Elegir imagen</span>
+                <span class="file-name" id="file-name">Ningún archivo elegido</span>
+                <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required aria-labelledby="image-label" aria-describedby="image-hint">
+              </label>
+              <span class="hint" id="image-hint">JPG, PNG o WebP, hasta 8 MB. El frente de la obra, sin marco si es posible.</span>
+            </div>
+          </li>
+          <li>
+            <div class="field">
+              <label for="artist">Artista</label>
+              <input id="artist" name="artist" required autocomplete="name" placeholder="Nombre y apellido">
+            </div>
+          </li>
+          <li>
+            <div class="field">
+              <label for="title">Título de la obra</label>
+              <input id="title" name="title" required placeholder="Sin título también vale" style="font-family:var(--serif);font-style:italic;font-size:1.375rem">
+            </div>
+          </li>
+          <li>
+            <div class="pair">
+              <div class="field">
+                <label for="year">Año</label>
+                <input id="year" name="year" inputmode="numeric" placeholder="2025">
+              </div>
+              <div class="field">
+                <label for="dimensions">Medidas</label>
+                <input id="dimensions" name="dimensions" placeholder="80 × 100 cm">
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="field">
+              <label for="technique">Técnica</label>
+              <input id="technique" name="technique" placeholder="Óleo sobre tela">
+            </div>
+          </li>
+          <li>
+            <div class="pair">
+              <div class="field">
+                <label for="royaltyPct">Regalía por reventa</label>
+                <select id="royaltyPct" name="royaltyPct">
+                  <option value="5">5 %</option>
+                  <option value="10" selected>10 %</option>
+                  <option value="15">15 %</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="artistAccount">Cuenta Hedera del artista</label>
+                <input id="artistAccount" name="artistAccount" class="mono" placeholder="0.0.12345" pattern="0\.0\.\d+" aria-describedby="acct-hint">
+              </div>
+            </div>
+            <span class="hint" id="acct-hint" style="grid-column:2;margin-top:10px">Opcional. Es la cuenta que cobra las regalías. Si queda vacía, la plataforma las guarda en custodia para el artista.</span>
+          </li>
+          <li>
+            <div class="field">
+              <label for="description">Sobre la obra</label>
+              <textarea id="description" name="description" placeholder="Contexto, serie a la que pertenece, materiales…"></textarea>
+            </div>
+          </li>
+        </ol>
+        <div class="sheet-foot">
+          <button class="btn klein" type="submit" id="submit">Emitir certificado</button>
+          <div id="status" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module">
+    import { renderChrome, send, esc, fingerprint, hashGroups } from '/app.js'
+    const cfg = await renderChrome('registrar')
+    if (cfg.mode !== 'testnet') {
+      const n = document.getElementById('mode-note')
+      n.hidden = false
+      n.textContent = 'Modo simulado. Configurá OPERATOR_ID y OPERATOR_KEY en .env para emitir en Hedera Testnet.'
+    }
+
+    const slot = document.getElementById('fp-slot')
+    const hashEl = document.getElementById('hash')
+    const emptyHash = '0'.repeat(64)
+    slot.innerHTML = fingerprint('muestra', { gap: 7, stroke: 2, className: 'fp-empty' })
+    hashEl.innerHTML = hashGroups(emptyHash.replace(/0/g, '·'))
+
+    const input = document.getElementById('image')
+    input.addEventListener('change', async () => {
+      const f = input.files[0]
+      if (!f) return
+      const img = document.getElementById('preview')
+      img.src = URL.createObjectURL(f)
+      img.hidden = false
+      document.getElementById('preview-ph').hidden = true
+      document.getElementById('file-name').textContent = `${f.name} · ${(f.size / 1024 / 1024).toFixed(2)} MB`
+      document.getElementById('pick-text').textContent = 'Cambiar imagen'
+      // Mismo cálculo que hace el servidor: SHA-256 de los bytes del archivo.
+      if (crypto?.subtle) {
+        hashEl.textContent = 'calculando…'
+        const buf = await crypto.subtle.digest('SHA-256', await f.arrayBuffer())
+        const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
+        hashEl.classList.remove('pending')
+        hashEl.innerHTML = hashGroups(hex)
+        slot.innerHTML = fingerprint(hex, { gap: 7, stroke: 2, animate: true, label: 'Huella generada a partir del SHA-256 de la imagen' })
+        document.getElementById('hash-note').textContent = 'Esta es la huella que va a llevar el certificado. Cambiá un solo píxel de la foto y la huella sale distinta.'
+      }
+    })
+
+    const form = document.getElementById('form')
+    const status = document.getElementById('status')
+    const stepNames = ['Guardando imagen y metadata', 'Creando el NFT con regalía (HTS)', 'Emitiendo el certificado', 'Registrando la obra en el contrato']
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (!form.reportValidity()) return
+      const btn = document.getElementById('submit')
+      btn.disabled = true
+      btn.textContent = 'Emitiendo…'
+      let i = 0
+      const draw = () => {
+        status.className = 'status'
+        status.innerHTML = `Emitiendo en ${esc(cfg.network)}. Tarda unos segundos.<ul class="steps">${stepNames
+          .map((s, k) => `<li class="${k < i ? 'done' : ''}">${s}</li>`).join('')}</ul>`
+      }
+      draw()
+      const tick = setInterval(() => { if (i < stepNames.length - 1) { i++; draw() } }, 1800)
+      try {
+        const { work } = await send('/api/works', { method: 'POST', body: new FormData(form) })
+        clearInterval(tick)
+        i = stepNames.length
+        draw()
+        location.href = `/obra?id=${encodeURIComponent(work.tokenId)}&nuevo=1`
+      } catch (err) {
+        clearInterval(tick)
+        status.className = 'status error'
+        status.textContent = err.message
+        btn.disabled = false
+        btn.textContent = 'Emitir certificado'
+      }
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificado · Huella</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231f2bd6%27/%3E%3Cg fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M9 22c0-7 3-12 7-12s7 5 7 12%27/%3E%3Cpath d=%27M12.5 23c0-5 1.6-8.5 3.5-8.5s3.5 3.5 3.5 8.5%27/%3E%3Cpath d=%27M16 18.5v5%27/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap" id="root"><p class="loading">Consultando la red…</p></main>
+
+  <script type="module">
+    import { renderChrome, send, esc, fingerprint, hashGroups, pad, EVENT_LABELS, formatConsensus, formatStamp } from '/app.js'
+    const cfg = await renderChrome()
+    const params = new URLSearchParams(location.search)
+    const tokenId = params.get('id')
+    const isNew = params.get('nuevo') === '1'
+    const root = document.getElementById('root')
+    let firstRender = true
+
+    const link = (href, text) => (href ? `<a href="${href}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text))
+
+    async function load() {
+      const res = await fetch(`/api/works/${encodeURIComponent(tokenId)}`)
+      if (!res.ok) {
+        root.innerHTML = `<div class="notfound">
+          <p class="eyebrow">Consulta · Token ${esc(tokenId)}</p>
+          <h1 style="margin-top:18px">Sin registro para este token.</h1>
+          <p>No encontramos un certificado con el ID ${esc(tokenId)}. Revisá el número impreso en la obra o <a href="/#verificar">probá con otro</a>.</p>
+        </div>`
+        return
+      }
+      const { work: w, events, verifiedOnChain, chain, treasury } = await res.json()
+      document.title = `${w.title}, ${w.artist} · Huella`
+      const sold = w.owner && w.owner !== treasury
+      const royalty = chain?.royalty || { pct: w.royaltyPct, collector: w.royaltyCollector }
+      const verdict = verifiedOnChain
+        ? { ok: true, tag: 'Verificado en Hedera', h: 'Certificado auténtico, verificado en la red', p: 'Estos datos se leyeron en este momento de Hedera: dueño y regalía desde el token, historia desde el contrato Registro de Huellas. No vienen de nuestra base de datos.' }
+        : cfg.mode === 'testnet'
+          ? { ok: false, tag: 'Indexando', h: 'Certificado emitido. La red lo está indexando.', p: 'La lectura pública tarda unos segundos en reflejar las transacciones nuevas. Recargá en un momento.' }
+          : { ok: false, tag: 'Modo simulado', h: 'Certificado emitido en modo simulado', p: 'Las transacciones no salen a la red. Configurá la cuenta de Hedera Testnet para emitir certificados reales.' }
+      const lastSeq = events.length ? events[events.length - 1].sequenceNumber : null
+
+      root.innerHTML = `
+        <nav class="crumbs" aria-label="Ubicación">
+          <span><a href="/">Sala</a> / Nº ${esc(w.tokenId)}</span>
+          <span>Ficha consultada ${esc(formatStamp(null, new Date().toISOString()))}</span>
+        </nav>
+
+        <section class="sec" style="margin-top:24px" aria-labelledby="obra-h">
+          <header class="sec-head">
+            <span class="sec-no">01</span>
+            <h2 id="obra-h">Obra</h2>
+            <span class="sec-meta">Nº de catálogo ${esc(w.tokenId)}</span>
+          </header>
+          <div class="grid wall">
+            <div class="wall-pane"><img src="${esc(w.image)}" alt="${esc(w.title)}, de ${esc(w.artist)}" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'img-missing', textContent: 'Imagen no disponible en este servidor. La huella y la historia siguen verificadas en la red.' }))"></div>
+            <div class="label-card">
+              <div class="artist">${esc(w.artist)}</div>
+              <h1>${esc(w.title)}</h1>
+              ${w.year ? `<div class="year">${esc(w.year)}</div>` : ''}
+              <dl>
+                ${w.technique ? `<dt>Técnica</dt><dd>${esc(w.technique)}</dd>` : ''}
+                ${w.dimensions ? `<dt>Medidas</dt><dd>${esc(w.dimensions)}</dd>` : ''}
+                <dt>Nº catálogo</dt><dd class="mono">${esc(w.tokenId)} / ${esc(w.serial)}</dd>
+                <dt>Ubicación</dt><dd>${sold ? `Colección particular` : `Galería emisora`}</dd>
+              </dl>
+              ${w.description ? `<p class="desc">${esc(w.description)}</p>` : ''}
+              ${isNew ? `<p class="notice just-issued">Certificado recién emitido. Descargá el QR de la sección 02 y pegalo en el dorso de la obra.</p>` : ''}
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" aria-labelledby="cert-h">
+          <header class="sec-head">
+            <span class="sec-no">02</span>
+            <h2 id="cert-h">Certificado</h2>
+            <span class="sec-meta">${esc(cfg.network)}</span>
+          </header>
+          <div class="grid cert">
+            <figure class="seal-box" data-no="Huella Nº ${esc(w.tokenId)}" style="margin:0">
+              ${fingerprint(w.imageHash, { animate: firstRender, minutiae: true, label: `Huella única de la obra, generada a partir de su SHA-256 ${w.imageHash}` })}
+              <figcaption>Huella generada a partir del SHA-256 de la imagen. Determinística: la misma foto produce siempre esta misma huella. <b>■</b> minucias</figcaption>
+            </figure>
+
+            <div class="cert-data">
+              <span class="verdict-tag ${verdict.ok ? 'ok' : ''}"><i aria-hidden="true"></i>${verdict.tag}</span>
+              <h3>${verdict.h}</h3>
+              <p class="verdict-p">${verdict.p}</p>
+
+              <dl class="facts">
+                <div><dt>Token NFT</dt><dd><span class="big">${link(w.links.token, w.tokenId)}</span><span class="sub">Serial ${esc(w.serial)} · Hedera Token Service</span></dd></div>
+                <div><dt>Dueño actual</dt><dd><span class="mono">${esc(sold ? w.owner : treasury)}</span><span class="sub">${sold ? 'Coleccionista' : 'Galería emisora (tesorería)'}</span></dd></div>
+                <div><dt>Regalía por reventa</dt><dd><span class="pct">${esc(royalty.pct)} %</span><span class="sub">Para ${esc(royalty.collector)}${w.royaltyFallback ? ', en custodia de la plataforma' : ''}. La cobra la red en cada reventa.</span></dd></div>
+                <div><dt>Procedencia</dt><dd><span class="mono">${link(w.links.contract, `Contrato ${w.contractId}`)}</span><span class="sub">Smart contract Registro de Huellas · ${events.length} ${events.length === 1 ? 'evento' : 'eventos'}</span></dd></div>
+                <div><dt>SHA-256 imagen</dt><dd><div class="hash" aria-label="${esc(w.imageHash)}">${hashGroups(w.imageHash)}</div></dd></div>
+                <div><dt>Metadata</dt><dd class="uri">${esc(w.metadataUri)}</dd></div>
+              </dl>
+
+              <div class="qr">
+                <img src="/api/qr/${encodeURIComponent(w.tokenId)}.svg" alt="Código QR que abre este certificado">
+                <div>
+                  <p>Imprimí este código y pegalo en el dorso de la obra. Quien lo escanee llega a esta ficha y comprueba su historia en la red.</p>
+                  <a class="dl" href="/api/qr/${encodeURIComponent(w.tokenId)}.svg" download="huella-${esc(w.tokenId)}.svg">Descargar QR (SVG)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" aria-labelledby="proc-h">
+          <header class="sec-head">
+            <span class="sec-no">03</span>
+            <h2 id="proc-h">Procedencia</h2>
+            <span class="sec-meta">${pad(events.length)} ${events.length === 1 ? 'asiento' : 'asientos'}</span>
+          </header>
+          <div class="grid ledger-intro">
+            <p>Cada asiento queda escrito en el contrato Registro de Huellas, en Hedera: con fecha y orden que nadie puede modificar después, ni siquiera nosotros.</p>
+            <span class="eyebrow">Contrato ${esc(w.contractId)}</span>
+          </div>
+          <ol class="ledger">
+            ${events.map((e) => `
+              <li class="${e.sequenceNumber === lastSeq && events.length > 1 ? 'latest' : ''}">
+                <div class="seq"><small>Secuencia</small><span aria-label="Evento número ${e.sequenceNumber}">${pad(e.sequenceNumber)}</span></div>
+                <div class="what-ev">
+                  <div class="ev-type">${esc(EVENT_LABELS[e.data?.type] || e.data?.type)}</div>
+                  ${e.data?.actor ? `<div class="ev-actor">${esc(e.data.actor)}</div>` : ''}
+                </div>
+                <p class="ev-detail">${esc(e.data?.detail || '')}</p>
+                <div class="ev-when">
+                  <time title="${esc(formatConsensus(e.consensusTimestamp, e.data?.date))}">${esc(formatStamp(e.consensusTimestamp, e.data?.date))}</time>
+                  ${e.consensusTimestamp ? `<span class="ts">consenso ${esc(e.consensusTimestamp)}</span>` : ''}
+                  ${e.link ? `<a href="${e.link}" target="_blank" rel="noopener">Ver en HashScan</a>` : ''}
+                </div>
+              </li>`).join('')}
+          </ol>
+        </section>
+
+        <section class="sec" aria-labelledby="reg-h">
+          <header class="sec-head">
+            <span class="sec-no">04</span>
+            <h2 id="reg-h">Registrar</h2>
+            <span class="sec-meta">Para galerías, museos y restauradores</span>
+          </header>
+          <div class="grid lab">
+            <form class="lab-form" id="event-form">
+              <header><h3>Nuevo evento</h3><span>Asiento Nº ${pad((lastSeq || 0) + 1)}</span></header>
+              <p>El evento se suma a la procedencia de la obra y queda escrito en el contrato.</p>
+              <div class="field">
+                <label for="ev-type">Tipo</label>
+                <select id="ev-type" name="type">
+                  <option value="EXHIBICION">Exhibición</option>
+                  <option value="PRESTAMO">Préstamo</option>
+                  <option value="RESTAURACION">Restauración</option>
+                  <option value="TASACION">Tasación</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ev-actor">Institución o responsable</label>
+                <input id="ev-actor" name="actor" required placeholder="Museo, galería o taller">
+              </div>
+              <div class="field">
+                <label for="ev-detail">Detalle</label>
+                <textarea id="ev-detail" name="detail" placeholder="Muestra colectiva, sala 2, del 1 al 30 de diciembre"></textarea>
+              </div>
+              <button class="btn" type="submit">Registrar evento</button>
+              <div role="status" aria-live="polite" id="ev-status"></div>
+            </form>
+
+            ${sold ? `
+              <div class="lab-form closed">
+                <header><h3>Reventas</h3><span>Regalía ${esc(royalty.pct)} %</span></header>
+                <p>El certificado está en la billetera de <span class="mono">${esc(w.owner)}</span>. Cuando lo revenda en cualquier mercado de Hedera, la red le transferirá automáticamente el ${esc(royalty.pct)} % al artista.</p>
+              </div>` : `
+              <form class="lab-form" id="sell-form">
+                <header><h3>Venta primaria</h3><span>Transferencia HTS</span></header>
+                <p>El certificado pasa a la billetera del coleccionista. Desde ahí, cada reventa paga la regalía al artista.</p>
+                <div class="field">
+                  <label for="buyer">Cuenta Hedera del comprador</label>
+                  <input id="buyer" name="buyerAccount" class="mono" required pattern="0\\.0\\.\\d+" placeholder="0.0.12345">
+                </div>
+                <div class="field">
+                  <label for="price">Precio de venta</label>
+                  <input id="price" name="price" placeholder="USD 1.200">
+                </div>
+                <button class="btn klein" type="submit">Transferir certificado</button>
+                <div role="status" aria-live="polite" id="sell-status"></div>
+              </form>`}
+          </div>
+        </section>`
+
+      firstRender = false
+      wireForm('event-form', 'ev-status', `/api/works/${w.tokenId}/events`, 'Evento registrado.')
+      wireForm('sell-form', 'sell-status', `/api/works/${w.tokenId}/sell`, 'Certificado transferido.')
+    }
+
+    function wireForm(formId, statusId, url, okText) {
+      const form = document.getElementById(formId)
+      if (!form) return
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        if (!form.reportValidity()) return
+        const btn = form.querySelector('button')
+        const status = document.getElementById(statusId)
+        btn.disabled = true
+        status.className = 'status'
+        status.textContent = 'Enviando a la red…'
+        try {
+          const r = await send(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(new FormData(form)))
+          })
+          status.className = 'status ok'
+          status.textContent = r.pending ? `${okText} El comprador tiene que aceptarlo en HashPack.` : okText
+          setTimeout(load, cfg.mode === 'testnet' ? 4000 : 400)
+        } catch (err) {
+          status.className = 'status error'
+          status.textContent = err.message
+          btn.disabled = false
+        }
+      })
+    }
+
+    if (!tokenId) location.href = '/#verificar'
+    else load()
+  </script>
+</body>
+</html>

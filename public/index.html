@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huella · Certificados de autenticidad para obras de arte</title>
+  <meta name="description" content="Cada obra física con su certificado NFT, su historia verificable y regalías para el artista en cada reventa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231f2bd6%27/%3E%3Cg fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M9 22c0-7 3-12 7-12s7 5 7 12%27/%3E%3Cpath d=%27M12.5 23c0-5 1.6-8.5 3.5-8.5s3.5 3.5 3.5 8.5%27/%3E%3Cpath d=%27M16 18.5v5%27/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <section class="wrap opening" aria-labelledby="statement">
+      <div class="opening-top eyebrow">
+        <span>Catálogo razonado de obra certificada</span>
+        <span>SHA-256 · Hedera Token Service · Smart Contract</span>
+      </div>
+      <div class="grid opening-main">
+        <h1 class="statement" id="statement">
+          <span>Toda obra</span><span>deja una</span><span class="accent">huella.</span>
+        </h1>
+        <figure class="opening-fp" id="opening-fp" style="margin:0"></figure>
+      </div>
+      <div class="grid opening-copy">
+        <p class="lede">Cada obra física recibe un certificado con su historia: quién la hizo, dónde se exhibió, quién la compró. Cualquiera lo verifica escaneando el QR del dorso, y el artista cobra una regalía cada vez que se revende.</p>
+        <div class="opening-cta">
+          <a class="btn klein" href="/registrar">Certificar una obra</a>
+          <p>La huella de cada obra se dibuja a partir del SHA-256 de su imagen. Cambia un píxel y cambia la huella.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap sec" aria-labelledby="sala-h">
+      <header class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 id="sala-h">Sala</h2>
+        <span class="sec-meta" id="count"></span>
+      </header>
+      <div class="grid hang" id="wall"><p class="loading">Colgando las obras…</p></div>
+    </section>
+
+    <section class="wrap sec" id="verificar" aria-labelledby="ver-h">
+      <header class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 id="ver-h">Verificar un certificado</h2>
+        <span class="sec-meta">Lectura en vivo desde la red</span>
+      </header>
+      <div class="terminal">
+        <p class="terminal-note">Escaneá el QR pegado en el dorso de la obra o escribí el ID del token que figura en el certificado.</p>
+        <form id="lookup">
+          <label for="tid" class="prompt"><b>huella</b> verificar ›</label>
+          <input id="tid" placeholder="0.0.123456" pattern="0\.0\.\d+" required autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="tid-hint">
+          <button class="btn" type="submit">Verificar</button>
+        </form>
+        <div class="recent" id="tid-hint"><span>Formato 0.0.número</span></div>
+      </div>
+    </section>
+
+    <section class="wrap sec" aria-labelledby="proto-h">
+      <header class="sec-head">
+        <span class="sec-no">03</span>
+        <h2 id="proto-h">Protocolo</h2>
+        <span class="sec-meta">Tres pasos, ningún intermediario</span>
+      </header>
+      <div class="grid protocol">
+        <article>
+          <div class="n">01</div>
+          <h3>El artista certifica la obra</h3>
+          <p>Sube una foto y los datos. Se emite un NFT único con la huella digital de la imagen y su regalía grabada en el token.</p>
+          <div class="tech">HTS · NFT con comisión de regalía</div>
+        </article>
+        <article>
+          <div class="n">02</div>
+          <h3>La obra acumula su historia</h3>
+          <p>Galerías, museos y restauradores registran exhibiciones, préstamos y restauraciones. Cada evento queda con fecha y orden inalterables.</p>
+          <div class="tech">Smart contract · Registro de Huellas</div>
+        </article>
+        <article>
+          <div class="n">03</div>
+          <h3>Cada reventa paga al artista</h3>
+          <p>El certificado pasa al coleccionista. Si lo revende, la red le transfiere al artista su porcentaje de forma automática.</p>
+          <div class="tech">Regalía nativa del token HTS</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { renderChrome, esc, fingerprint } from '/app.js'
+    renderChrome('sala')
+
+    const works = await fetch('/api/works').then((r) => r.json())
+
+    // Huella de apertura: la de la última obra certificada (o una de muestra).
+    const lead = works[0]
+    document.getElementById('opening-fp').innerHTML =
+      fingerprint(lead?.imageHash || 'huella', { animate: true, minutiae: true, label: lead ? `Huella de ${lead.title}` : 'Huella de muestra' }) +
+      `<figcaption>${lead
+        ? `Fig. — Huella de <i>${esc(lead.title)}</i><br>sha256 ${esc(lead.imageHash.slice(0, 16))}…`
+        : 'Fig. — Huella de muestra'}</figcaption>`
+
+    const wall = document.getElementById('wall')
+    document.getElementById('count').textContent = works.length
+      ? `${String(works.length).padStart(2, '0')} ${works.length === 1 ? 'obra certificada' : 'obras certificadas'}`
+      : ''
+    wall.innerHTML = works.length
+      ? works.map((w) => `
+        <a class="work" href="/obra?id=${encodeURIComponent(w.tokenId)}">
+          <img src="${esc(w.image)}" alt="${esc(w.title)}, de ${esc(w.artist)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'img-missing', textContent: 'Imagen no disponible' }))">
+          <div class="cartela">
+            <div>
+              <div class="artist">${esc(w.artist)}</div>
+              <div class="title">${esc(w.title)}${w.year ? `<span style="font-style:normal">, ${esc(w.year)}</span>` : ''}</div>
+              ${w.technique || w.dimensions ? `<div class="meta">${esc([w.technique, w.dimensions].filter(Boolean).join(' · '))}</div>` : ''}
+              <div class="no">Nº ${esc(w.tokenId)}</div>
+            </div>
+            ${fingerprint(w.imageHash, { gap: 14, stroke: 5.5 })}
+          </div>
+        </a>`).join('')
+      : `<div class="empty"><p>La sala está vacía. Todavía no hay obras certificadas.</p><a class="btn" href="/registrar">Certificar la primera obra</a></div>`
+
+    if (works.length) {
+      document.getElementById('tid-hint').innerHTML = `<span>Recientes</span>` +
+        works.slice(0, 4).map((w) => `<a href="/obra?id=${encodeURIComponent(w.tokenId)}">${esc(w.tokenId)}</a>`).join('')
+    }
+
+    document.getElementById('lookup').addEventListener('submit', (e) => {
+      e.preventDefault()
+      location.href = `/obra?id=${encodeURIComponent(document.getElementById('tid').value.trim())}`
+    })
+  </script>
+</body>
+</html>
