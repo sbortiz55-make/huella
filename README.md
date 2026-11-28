@@ -19,7 +19,8 @@ Proyecto para el **VÉRTICE Hackathon, Track Hedera** (Mendoza, 2026). Equipo: *
 | Ventas globales de arte: USD 59.600 millones en 2025, +4 % | [The Art Newspaper sobre el informe Art Basel y UBS 2026](https://www.theartnewspaper.com/2026/03/12/art-basel-ubs-art-market-report-2025-four-percent-growth) |
 | Obras de menos de USD 50.000: el segmento más grande en subastas, +8 % en 2024 aunque el total cayó 12 % | [Art Basel y UBS, informe 2025](https://www.artbasel.com/stories/the-art-basel-and-ubs-global-art-market-report-2025?lang=en) |
 | Argentina: más de 300 galerías y unos 10.000 artistas activos (estimación de la asociación de galerías, 2014) | [Revista Mercado](https://mercado.com.ar/negocios/opaco-mercado-del-arte-en-argentina) |
-| Validación con galerías y artistas de Mendoza | [Completar con las entrevistas] |
+
+Próximo paso: validar el precio de USD 12 por obra con galerías de Mendoza durante el piloto.
 
 ## La solución
 
@@ -28,6 +29,10 @@ Proyecto para el **VÉRTICE Hackathon, Track Hedera** (Mendoza, 2026). Equipo: *
 | Artista o galería | Certifica la obra en dos minutos: foto, ficha y porcentaje de regalía. |
 | Galería, museo o taller habilitado | Suma exhibiciones, préstamos, restauraciones y tasaciones. Registra la venta primaria. |
 | Coleccionista o comprador | Escanea el QR y ve el dueño actual y la historia completa, leídos de la red. |
+
+### El producto terminado, en 3D
+
+[`/producto`](public/producto.html) es un recorrido 3D interactivo de Huella en uso: la etiqueta en el dorso de la obra (QR y chip NFC con el token, la serie y la huella SHA-256) y el celular que la verifica en Hedera. Se navega con las flechas o con "Recorrido"; `?auto` arranca solo, `?limpio` oculta los controles y `?paso=N` abre un paso.
 
 ## Por qué blockchain y por qué Hedera
 
