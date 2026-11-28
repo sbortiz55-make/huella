@@ -17,6 +17,8 @@ export function crearApp({ config, certificacion, carpetaMedios, carpetaCatalogo
   app.use('/media', express.static(carpetaMedios))
   // Si el disco del servidor se borró (Render gratis), las obras de demo se sirven desde el catálogo del repo.
   if (carpetaCatalogo) app.use('/media', express.static(carpetaCatalogo))
+  // /producto es una página y también una carpeta (public/producto/): sin esta ruta, el estático redirige a /producto/ y da 404.
+  app.get('/producto', (_req, res) => res.sendFile(path.resolve('public', 'producto.html')))
   app.use(express.static(path.resolve('public'), { extensions: ['html'] }))
 
   app.get('/api/config', (_req, res) => {

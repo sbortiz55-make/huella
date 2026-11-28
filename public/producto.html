@@ -109,16 +109,16 @@ const OBRA = {
   anio: '2024',
   tecnica: 'Óleo sobre tela',
   medidas: '100 × 140 cm',
-  token: '0.0.5004',
+  token: '0.0.11652605',
   serie: 1,
   regalia: 10,
-  duenio: '0.0.73120',
-  sha: '3d548d7f9a21c06be4f1d2a87c35e0b4',
+  duenio: '0.0.11652569',
+  sha: '01b06a2750cff166c47b27b58b26ec48',
   historia: [
-    ['2024', 'Certificado', 'Julieta Arce Montes'],
-    ['2025', 'Exhibición', 'Museo de Arte de Altura'],
-    ['2025', 'Tasación', 'Bermúdez & Paz'],
-    ['2025', 'Venta', 'Galería Pasaje Sur']
+    ['2026', 'Certificado', 'Julieta Arce Montes'],
+    ['2026', 'Exhibición', 'Museo de Arte de Altura'],
+    ['2026', 'Tasación', 'Bermúdez & Paz'],
+    ['2026', 'Venta', 'Galería Pasaje Sur']
   ]
 }
 
@@ -414,7 +414,8 @@ const ESC = [
 ]
 
 // ---------- Etiqueta (necesita el QR) ----------
-const destinoQR = location.origin.startsWith('http') ? location.origin + '/' : 'https://huella.onrender.com/'
+// El QR lleva a la ficha real de la obra en la demo publicada, como el que va pegado en el dorso.
+const destinoQR = (location.hostname.endsWith('onrender.com') ? location.origin : 'https://huella-qjyi.onrender.com') + '/obra?id=' + OBRA.token
 const qr = await cargarQR(destinoQR)
 await document.fonts.ready
 const papel = new THREE.Mesh(new RoundedBoxGeometry(ETQ.w, ETQ.h, 0.0008, 3, 0.0004), new THREE.MeshStandardMaterial({ color: '#f7f6f2', roughness: 0.7 }))
