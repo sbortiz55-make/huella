@@ -1,0 +1,16 @@
+{
+  "name": "Viento blanco",
+  "creator": "Carolina Bustelo",
+  "description": "Registro gestual de un día de viento zonda. Tierra del lugar mezclada con el óleo.",
+  "image": "https://huella-qjyi.onrender.com/media/37fb666b.jpg",
+  "type": "image/jpeg",
+  "format": "HIP412@2.0.0",
+  "properties": {
+    "year": "2025",
+    "technique": "Óleo y pigmento sobre lino",
+    "dimensions": "120 × 120 cm",
+    "sha256": "76ed77d1334f16b4015544a6e90cf7833d4ddd36a8dee1464d720a522d296f1b",
+    "provenanceContract": "0.0.11652149",
+    "royaltyPct": 10
+  }
+}

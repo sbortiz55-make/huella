@@ -1,0 +1,16 @@
+{
+  "name": "Durazneros en invierno",
+  "creator": "Ignacio Valdivia Ross",
+  "description": "Serie Poda: hileras de durazneros dormidos en una chacra de Rivadavia, pintadas entre junio y agosto.",
+  "image": "https://huella-qjyi.onrender.com/media/45b7e9ec.jpg",
+  "type": "image/jpeg",
+  "format": "HIP412@2.0.0",
+  "properties": {
+    "year": "2022",
+    "technique": "Óleo sobre tela",
+    "dimensions": "90 × 135 cm",
+    "sha256": "2553d1db817ed452aa0bf4504fe23fd3524dc3e120f9162adf3cc0a4d15cc40d",
+    "provenanceContract": "0.0.11652149",
+    "royaltyPct": 5
+  }
+}

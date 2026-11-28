@@ -2,7 +2,7 @@
 // y agrega CONTRACT_ID al .env. Uso: npm run desplegar-contrato
 import 'dotenv/config'
 import fs from 'node:fs'
-import { AccountId, Client, ContractCreateFlow, PrivateKey } from '@hiero-ledger/sdk'
+import { AccountId, Client, ContractCreateFlow, Hbar, PrivateKey } from '@hiero-ledger/sdk'
 import { artefacto } from '../src/red/contrato.js'
 
 const { OPERATOR_ID, OPERATOR_KEY, CONTRACT_ID } = process.env
@@ -16,6 +16,8 @@ if (CONTRACT_ID) {
 }
 
 const cliente = Client.forTestnet().setOperator(AccountId.fromString(OPERATOR_ID), PrivateKey.fromString(OPERATOR_KEY))
+// Subir el bytecode (FileAppend) supera la comisión máxima por defecto del SDK.
+cliente.setDefaultMaxTransactionFee(new Hbar(20))
 const tx = await new ContractCreateFlow().setBytecode(artefacto.bytecode).setGas(3_000_000).execute(cliente)
 const { contractId } = await tx.getReceipt(cliente)
 cliente.close()

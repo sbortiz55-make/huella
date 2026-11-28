@@ -4,6 +4,13 @@
 
 Cada obra recibe un NFT único con la huella digital (SHA-256) de su imagen y la regalía del artista grabada en el token. Su historia (exhibiciones, préstamos, restauraciones, tasaciones y la venta) queda escrita en el smart contract **Registro de Huellas**, con reglas que nadie puede saltear, ni siquiera la plataforma. Cualquiera la verifica escaneando el QR pegado en el dorso.
 
+- **Demo en vivo (Hedera Testnet):** https://huella-qjyi.onrender.com
+- **Obra de ejemplo** (exhibición, tasación y venta): https://huella-qjyi.onrender.com/obra?id=0.0.11652605
+- **Contrato Registro de Huellas en HashScan:** https://hashscan.io/testnet/contract/0.0.11652149
+- **Validación del problema:** [docs/VALIDACION.md](docs/VALIDACION.md)
+
+> Las obras y los artistas de la demo son ficticios: los creamos para mostrar el flujo completo en Testnet. La primera visita puede tardar unos 50 segundos (el plan gratuito de Render se duerme sin visitas).
+
 Proyecto para el **VÉRTICE Hackathon, Track Hedera** (Mendoza, 2026). Equipo: **Sofia Ortiz** y **Augusto Gomez Nannei**.
 
 ## El problema

@@ -1,0 +1,16 @@
+{
+  "name": "Deshielo",
+  "creator": "Elena Vidart",
+  "description": "Estudio de color sobre el agua de deshielo en primavera.",
+  "image": "https://huella-qjyi.onrender.com/media/99ee0b8f.jpg",
+  "type": "image/jpeg",
+  "format": "HIP412@2.0.0",
+  "properties": {
+    "year": "2025",
+    "technique": "Óleo sobre tela",
+    "dimensions": "60 × 80 cm",
+    "sha256": "9e257bd3fc2d533b415db2d5a67f16dd5946fae72fa981c081e095c7bf0c1be5",
+    "provenanceContract": "0.0.11652149",
+    "royaltyPct": 10
+  }
+}

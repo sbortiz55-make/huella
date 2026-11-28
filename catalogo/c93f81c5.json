@@ -1,0 +1,16 @@
+{
+  "name": "Dique de noche",
+  "creator": "Matías Ocampo Riera",
+  "description": "Abstracción geométrica a partir de las compuertas de un dique, vistas de noche.",
+  "image": "https://huella-qjyi.onrender.com/media/c93f81c5.jpg",
+  "type": "image/jpeg",
+  "format": "HIP412@2.0.0",
+  "properties": {
+    "year": "2023",
+    "technique": "Acrílico sobre tela",
+    "dimensions": "130 × 100 cm",
+    "sha256": "5966a53c6597c78542474b9dc8c909980bc47fe0b8d88a844c851d6737d86dae",
+    "provenanceContract": "0.0.11652149",
+    "royaltyPct": 15
+  }
+}

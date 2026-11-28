@@ -1,0 +1,16 @@
+{
+  "name": "Cordillera, último sol",
+  "creator": "Julieta Arce Montes",
+  "description": "Pintada al aire libre durante el invierno de 2024. Primera obra de la serie Altura.",
+  "image": "https://huella-qjyi.onrender.com/media/a14e911f.jpg",
+  "type": "image/jpeg",
+  "format": "HIP412@2.0.0",
+  "properties": {
+    "year": "2024",
+    "technique": "Óleo sobre tela",
+    "dimensions": "100 × 140 cm",
+    "sha256": "01b06a2750cff166c47b27b58b26ec4877b36a012352261c1b96feb041b973ee",
+    "provenanceContract": "0.0.11652149",
+    "royaltyPct": 10
+  }
+}
